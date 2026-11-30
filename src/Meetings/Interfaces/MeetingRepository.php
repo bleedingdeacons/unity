@@ -9,12 +9,16 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+use Unity\Core\Interfaces\ValueLookup;
+
 /**
  * Interface MeetingRepository
  *
  * Defines the contract for retrieving Meeting objects from the data store.
+ *
+ * @extends ValueLookup<Meeting>
  */
-interface MeetingRepository
+interface MeetingRepository extends ValueLookup
 {
     /**
      * Find a meeting by ID.
@@ -23,6 +27,21 @@ interface MeetingRepository
      * @return Meeting|null Meeting object or null if not found
      */
     public function findById(int $id): ?Meeting;
+
+    /**
+     * Find the one meeting carrying a stored value
+     *
+     * Matches the value exactly under the given key of the meeting's
+     * {@see \Unity\Core\Interfaces\KeyValueStoreInterface} store. Null
+     * when no meeting matches, when more than one does, or when the value
+     * is empty: a lookup by stored value must not guess.
+     *
+     * @param string $key   Stored value key
+     * @param string $value Value to match exactly
+     * @return Meeting|null
+     * @throws \InvalidArgumentException When the key is not a valid stored value key.
+     */
+    public function findByValue(string $key, string $value): ?Meeting;
 
     /**
      * Find all meetings with optional query arguments.

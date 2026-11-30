@@ -80,6 +80,26 @@ class CachingMeetingRepository implements MeetingRepository, CacheBumper
     }
 
     /**
+     * {@inheritdoc}
+     *
+     * Not cached, for the reason search() is not: the key and value space is
+     * unbounded, and a cached answer would outlive a value removed from the
+     * meeting, which the post type invalidator never hears about because
+     * stored values are not post saves. The meeting it finds is still served
+     * from, and stored in, the cache by id.
+     */
+    public function findByValue(string $key, string $value): ?Meeting
+    {
+        $meeting = $this->inner->findByValue($key, $value);
+
+        if ($meeting !== null) {
+            $this->store($meeting);
+        }
+
+        return $meeting;
+    }
+
+    /**
      * @param array<string, mixed> $args
      * @return array<int, Meeting>
      */

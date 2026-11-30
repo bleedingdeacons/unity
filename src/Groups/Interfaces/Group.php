@@ -10,12 +10,18 @@ if (!defined('ABSPATH')) {
 }
 
 use Unity\Contacts\Interfaces\Contact;
+use Unity\Core\Interfaces\KeyValueStoreInterface;
 use Unity\Meetings\Interfaces\Meeting;
 
 /**
  * Interface for Group entity
+ *
+ * Extends {@see KeyValueStoreInterface}: a group carries a store of named
+ * values beside its fields, for what a plugin needs to remember about a
+ * group that Unity's own fields don't cover. The values are live, not
+ * part of this immutable snapshot.
  */
-interface Group
+interface Group extends KeyValueStoreInterface
 {
     /**
      * Get the ID of the group

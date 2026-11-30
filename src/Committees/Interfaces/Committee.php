@@ -9,6 +9,8 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+use Unity\Core\Interfaces\KeyValueStoreInterface;
+
 /**
  * Interface for Committee entity
  *
@@ -20,8 +22,13 @@ if (!defined('ABSPATH')) {
  * {@see CommitteeRepository}'s job, so that a Committee handed around by a
  * caller is always fully hydrated rather than a partial branch whose children
  * may or may not have been loaded.
+ *
+ * Extends {@see KeyValueStoreInterface}: a committee carries a store of named
+ * values beside its fields, for what a plugin needs to remember about a
+ * committee that Unity's own fields don't cover. The values are live, not
+ * part of this immutable snapshot.
  */
-interface Committee
+interface Committee extends KeyValueStoreInterface
 {
     /**
      * Get the ID of the committee

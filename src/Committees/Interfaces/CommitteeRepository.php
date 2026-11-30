@@ -9,6 +9,8 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+use Unity\Core\Interfaces\ValueLookup;
+
 /**
  * Interface for Committee Repository
  *
@@ -25,8 +27,15 @@ if (!defined('ABSPATH')) {
  * An unknown committee is not an error. Lookups return null and listings
  * return an empty array, so a caller referencing a committee that a site has
  * not created yet degrades to "nobody" rather than fataling.
+ *
+ * Stored values are the one exception to read-only, and not a real one:
+ * they are written through the committee's own
+ * {@see \Unity\Core\Interfaces\KeyValueStoreInterface} store, never here,
+ * and they cannot change the tree. {@see findByValue()} only reads.
+ *
+ * @extends ValueLookup<Committee>
  */
-interface CommitteeRepository
+interface CommitteeRepository extends ValueLookup
 {
     /**
      * Find a committee by term ID
@@ -35,6 +44,21 @@ interface CommitteeRepository
      * @return Committee|null The committee, or null if not found
      */
     public function findById(int $id): ?Committee;
+
+    /**
+     * Find the one committee carrying a stored value
+     *
+     * Matches the value exactly under the given key of the committee's
+     * {@see \Unity\Core\Interfaces\KeyValueStoreInterface} store. Null
+     * when no committee matches, when more than one does, or when the value
+     * is empty: a lookup by stored value must not guess.
+     *
+     * @param string $key   Stored value key
+     * @param string $value Value to match exactly
+     * @return Committee|null
+     * @throws \InvalidArgumentException When the key is not a valid stored value key.
+     */
+    public function findByValue(string $key, string $value): ?Committee;
 
     /**
      * Find a committee by slug

@@ -66,6 +66,15 @@ final class InMemoryPositionRepository implements PositionRepository
     }
 
     /**
+     * The one position whose extended value matches, as the real repository
+     * answers: exact match, null for none, more than one, or an empty value.
+     */
+    public function findByValue(string $key, string $value): ?Position
+    {
+        return ExtendedValueMatch::one($this->positions, $key, $value);
+    }
+
+    /**
      * @param array<string, mixed> $args Accepted and ignored.
      * @return array<int, Position>
      */

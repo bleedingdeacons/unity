@@ -15,11 +15,13 @@ use InvalidArgumentException;
  * A small set of named string values kept against one model.
  *
  * <p><b>Generic on purpose.</b> This sits at the top of the model hierarchy
- * so any model can extend it: Member, Group, Meeting, Position. Today only
- * {@see \Unity\Members\Interfaces\Member} does. Values are for things a
+ * so any model can extend it. Member, Group, Meeting, Location, Position,
+ * IntergroupMeeting and Committee do; Contact does not, because a contact has
+ * no identity of its own to keep values against. Values are for things a
  * plugin needs to remember about a record that Unity's own fields don't
  * cover, such as Reach's `AppleUserId`. Each implementation decides where
- * they are stored. The TSML member keeps them in post meta.</p>
+ * they are stored. TSML keeps them in post meta, and a committee's in term
+ * meta.</p>
  *
  * <p><b>Values are live, not part of the snapshot.</b> Models are immutable
  * value objects. Their fields are fixed when built, and changed by building a

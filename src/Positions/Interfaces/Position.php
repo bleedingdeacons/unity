@@ -9,10 +9,17 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+use Unity\Core\Interfaces\KeyValueStoreInterface;
+
 /**
  * Interface for Position entity
+ *
+ * Extends {@see KeyValueStoreInterface}: a position carries a store of named
+ * values beside its fields, for what a plugin needs to remember about a
+ * position that Unity's own fields don't cover. The values are live, not
+ * part of this immutable snapshot.
  */
-interface Position
+interface Position extends KeyValueStoreInterface
 {
     /**
      * Get the ID of the position

@@ -69,6 +69,15 @@ final class InMemoryGroupRepository implements GroupRepository
     }
 
     /**
+     * The one group whose extended value matches, as the real repository
+     * answers: exact match, null for none, more than one, or an empty value.
+     */
+    public function findByValue(string $key, string $value): ?Group
+    {
+        return ExtendedValueMatch::one($this->groups, $key, $value);
+    }
+
+    /**
      * @param array<string, mixed> $args Accepted and ignored — the real
      *                                   repository takes WP_Query arguments,
      *                                   which a double cannot honour usefully.

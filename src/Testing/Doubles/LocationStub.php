@@ -27,8 +27,11 @@ use Unity\Locations\Interfaces\Location;
  */
 class LocationStub implements Location
 {
+    use KeepsExtendedValues;
+
     /**
      * @param array<int, int> $meetingIds
+     * @param array<string, string> $extendedValues
      */
     public function __construct(
         private int $id = 0,
@@ -46,8 +49,10 @@ class LocationStub implements Location
         private string $timezone = '',
         private array $meetingIds = [],
         private bool $valid = true,
-        private string $updated = ''
+        private string $updated = '',
+        array $extendedValues = []
     ) {
+        $this->seedExtendedValues($extendedValues);
     }
 
     public function getId(): int

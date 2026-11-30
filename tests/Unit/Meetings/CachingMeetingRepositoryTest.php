@@ -68,6 +68,23 @@ it('does not cache an absent meeting, and an impossible id costs nothing', funct
         ->and($this->inner->findByIdCalls)->toBe(2);
 });
 
+it('asks the repository on every lookup by extended value', function () {
+    $this->inner->inner()->findById(1)?->setUnityExtendedValue('ExternalId', 'ext-1');
+
+    expect($this->repository->findByValue('ExternalId', 'ext-1')?->getId())->toBe(1)
+        ->and($this->repository->findByValue('ExternalId', 'ext-1')?->getId())->toBe(1)
+        ->and($this->inner->findByValueCalls)->toBe(2);
+});
+
+it('serves a meeting found by extended value from the cache by id', function () {
+    $this->inner->inner()->findById(2)?->setUnityExtendedValue('ExternalId', 'ext-2');
+
+    $found = $this->repository->findByValue('ExternalId', 'ext-2');
+
+    expect($this->repository->findById(2))->toBe($found)
+        ->and($this->inner->findByIdCalls)->toBe(0);
+});
+
 it('costs one round trip for a cached listing', function () {
     $this->repository->findAll();
     $this->cache->multiGets = 0;
@@ -262,6 +279,7 @@ it('caches each location under its own key', function () {
 final class CountingMeetingRepository implements MeetingRepository
 {
     public int $findByIdCalls = 0;
+    public int $findByValueCalls = 0;
     public int $findAllCalls = 0;
     public int $findByDayCalls = 0;
     public int $findOnlineCalls = 0;
@@ -285,6 +303,13 @@ final class CountingMeetingRepository implements MeetingRepository
         $this->findByIdCalls++;
 
         return $this->inner->findById($id);
+    }
+
+    public function findByValue(string $key, string $value): ?Meeting
+    {
+        $this->findByValueCalls++;
+
+        return $this->inner->findByValue($key, $value);
     }
 
     /**
@@ -427,6 +452,11 @@ final class MutableMeetingRepository implements MeetingRepository
     public function findById(int $id): ?Meeting
     {
         return $this->meetings->findById($id);
+    }
+
+    public function findByValue(string $key, string $value): ?Meeting
+    {
+        return $this->meetings->findByValue($key, $value);
     }
 
     /**

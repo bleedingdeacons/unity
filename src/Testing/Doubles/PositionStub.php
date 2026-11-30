@@ -22,6 +22,9 @@ use Unity\Positions\Interfaces\Position;
  */
 class PositionStub implements Position
 {
+    use KeepsExtendedValues;
+
+    /** @param array<string, string> $extendedValues */
     public function __construct(
         private int $id = 0,
         private string $longName = '',
@@ -32,8 +35,10 @@ class PositionStub implements Position
         private string $summary = '',
         private string $link = '',
         private bool $valid = true,
-        private string $updated = ''
+        private string $updated = '',
+        array $extendedValues = []
     ) {
+        $this->seedExtendedValues($extendedValues);
     }
 
     public function getId(): int
