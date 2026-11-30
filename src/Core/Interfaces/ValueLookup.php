@@ -16,9 +16,9 @@ use InvalidArgumentException;
  *
  * The repository half of {@see KeyValueStoreInterface}, and generic for the
  * same reason: it sits at the top of the repository hierarchy so any
- * repository whose models carry a store can extend it. Today only
- * {@see \Unity\Members\Interfaces\MemberRepository} does, narrowing the
- * return type to its own model.
+ * repository whose models carry a store can extend it. The Member, Group,
+ * Meeting, Location, Position, IntergroupMeeting and Committee repositories
+ * do, each narrowing the return type to its own model.
  *
  * <p>A stored value used for lookup is expected to identify one record —
  * Reach's `AppleUserId` is the case this was written for. When more than one

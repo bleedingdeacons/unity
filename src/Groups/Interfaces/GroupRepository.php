@@ -9,10 +9,14 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+use Unity\Core\Interfaces\ValueLookup;
+
 /**
  * Interface for Group Repository
+ *
+ * @extends ValueLookup<Group>
  */
-interface GroupRepository
+interface GroupRepository extends ValueLookup
 {
     /**
      * Find a group by ID
@@ -21,6 +25,21 @@ interface GroupRepository
      * @return Group|null The group or null if not found
      */
     public function findById(int $id): ?Group;
+
+    /**
+     * Find the one group carrying a stored value
+     *
+     * Matches the value exactly under the given key of the group's
+     * {@see \Unity\Core\Interfaces\KeyValueStoreInterface} store. Null
+     * when no group matches, when more than one does, or when the value
+     * is empty: a lookup by stored value must not guess.
+     *
+     * @param string $key   Stored value key
+     * @param string $value Value to match exactly
+     * @return Group|null
+     * @throws \InvalidArgumentException When the key is not a valid stored value key.
+     */
+    public function findByValue(string $key, string $value): ?Group;
 
     /**
      * Find all groups

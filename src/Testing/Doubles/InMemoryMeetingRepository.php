@@ -59,6 +59,15 @@ final class InMemoryMeetingRepository implements MeetingRepository
     }
 
     /**
+     * The one meeting whose extended value matches, as the real repository
+     * answers: exact match, null for none, more than one, or an empty value.
+     */
+    public function findByValue(string $key, string $value): ?Meeting
+    {
+        return ExtendedValueMatch::one($this->meetings, $key, $value);
+    }
+
+    /**
      * Every meeting, or just the ids asked for.
      *
      * `post__in` is honoured for the same reason the member double honours it:

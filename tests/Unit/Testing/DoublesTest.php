@@ -4,15 +4,27 @@ declare(strict_types=1);
 
 namespace Unity\Tests\Unit\Testing;
 
+use Closure;
 use InvalidArgumentException;
 use Unity\Core\DependencyNotRegisteredException;
+use Unity\Core\Interfaces\KeyValueStoreInterface;
+use Unity\Core\Interfaces\ValueLookup;
 use Unity\Members\Interfaces\Member;
 use Unity\Members\Interfaces\MemberRepository;
 use Unity\Members\ResponderCertification;
+use Unity\Testing\Doubles\CommitteeStub;
 use Unity\Testing\Doubles\FakeContainer;
+use Unity\Testing\Doubles\GroupStub;
 use Unity\Testing\Doubles\InMemoryCache;
+use Unity\Testing\Doubles\InMemoryCommitteeRepository;
+use Unity\Testing\Doubles\InMemoryGroupRepository;
+use Unity\Testing\Doubles\InMemoryMeetingRepository;
 use Unity\Testing\Doubles\InMemoryMemberRepository;
+use Unity\Testing\Doubles\InMemoryPositionRepository;
+use Unity\Testing\Doubles\LocationStub;
+use Unity\Testing\Doubles\MeetingStub;
 use Unity\Testing\Doubles\MemberStub;
+use Unity\Testing\Doubles\PositionStub;
 
 /*
  * The doubles Unity ships for the rest of the suite.
@@ -295,3 +307,86 @@ describe('InMemoryCache', function () {
             ->and($cache->get('b', 'unity_meetings'))->toBeFalse();
     });
 });
+
+describe('extended values on every model stub', function () {
+    it('keeps values, sorted by key, case kept, seeded through extendedValues:', function (Closure $make) {
+        /** @var KeyValueStoreInterface $model */
+        $model = $make(['Zeta' => 'z']);
+
+        $model->setUnityExtendedValue('ExternalId', 'ext');
+
+        expect($model->getUnityExtendedValue('ExternalId'))->toBe('ext')
+            ->and($model->getUnityExtendedValue('externalid'))->toBeNull()
+            ->and($model->allUnityExtendedValues())->toBe(['ExternalId' => 'ext', 'Zeta' => 'z']);
+
+        $model->deleteUnityExtendedValue('ExternalId');
+        $model->deleteUnityExtendedValue('NeverSet');
+
+        expect($model->allUnityExtendedValues())->toBe(['Zeta' => 'z']);
+    })->with('model stubs');
+
+    it('refuses a seeded key outside the pattern', function (Closure $make) {
+        $make(['has space' => 'x']);
+    })->with('model stubs')->throws(InvalidArgumentException::class);
+});
+
+describe('findByValue on every in-memory repository', function () {
+    it('finds the one model carrying a value, and null for none, several or empty', function (Closure $make) {
+        /** @var ValueLookup<KeyValueStoreInterface> $repository */
+        $repository = $make([
+            7 => ['ExternalId' => 'ext-7'],
+            8 => ['ExternalId' => 'shared'],
+            9 => ['ExternalId' => 'shared'],
+        ]);
+
+        expect($repository->findByValue('ExternalId', 'ext-7')?->allUnityExtendedValues())->toBe(['ExternalId' => 'ext-7'])
+            ->and($repository->findByValue('ExternalId', 'nobody'))->toBeNull()
+            ->and($repository->findByValue('ExternalId', 'shared'))->toBeNull()
+            ->and($repository->findByValue('ExternalId', ''))->toBeNull();
+    })->with('in-memory repositories');
+
+    it('refuses a key outside the pattern', function (Closure $make) {
+        $make([])->findByValue('dash-ed', 'x');
+    })->with('in-memory repositories')->throws(InvalidArgumentException::class);
+});
+
+dataset('model stubs', [
+    'member' => [fn (array $values) => new MemberStub(extendedValues: $values)],
+    'group' => [fn (array $values) => new GroupStub(extendedValues: $values)],
+    'meeting' => [fn (array $values) => new MeetingStub(extendedValues: $values)],
+    'position' => [fn (array $values) => new PositionStub(extendedValues: $values)],
+    'location' => [fn (array $values) => new LocationStub(extendedValues: $values)],
+    'committee' => [fn (array $values) => new CommitteeStub(extendedValues: $values)],
+]);
+
+/**
+ * Each closure takes id => extended values and builds a repository of models
+ * carrying them.
+ */
+dataset('in-memory repositories', [
+    'member' => [fn (array $byId) => new InMemoryMemberRepository(array_map(
+        static fn (int $id, array $v) => new MemberStub(id: $id, extendedValues: $v),
+        array_keys($byId),
+        $byId,
+    ))],
+    'group' => [fn (array $byId) => new InMemoryGroupRepository(array_map(
+        static fn (int $id, array $v) => new GroupStub(id: $id, extendedValues: $v),
+        array_keys($byId),
+        $byId,
+    ))],
+    'meeting' => [fn (array $byId) => new InMemoryMeetingRepository(array_map(
+        static fn (int $id, array $v) => new MeetingStub(id: $id, extendedValues: $v),
+        array_keys($byId),
+        $byId,
+    ))],
+    'position' => [fn (array $byId) => new InMemoryPositionRepository(array_map(
+        static fn (int $id, array $v) => new PositionStub(id: $id, extendedValues: $v),
+        array_keys($byId),
+        $byId,
+    ))],
+    'committee' => [fn (array $byId) => new InMemoryCommitteeRepository(array_map(
+        static fn (int $id, array $v) => new CommitteeStub(id: $id, slug: 'c' . $id, extendedValues: $v),
+        array_keys($byId),
+        $byId,
+    ))],
+]);

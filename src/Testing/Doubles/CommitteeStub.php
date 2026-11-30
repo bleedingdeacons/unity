@@ -24,13 +24,18 @@ use Unity\Committees\Interfaces\Committee;
  */
 class CommitteeStub implements Committee
 {
+    use KeepsExtendedValues;
+
+    /** @param array<string, string> $extendedValues */
     public function __construct(
         private int $id = 0,
         private string $slug = '',
         private string $name = '',
         private int $parentId = 0,
-        private string $description = ''
+        private string $description = '',
+        array $extendedValues = []
     ) {
+        $this->seedExtendedValues($extendedValues);
     }
 
     public function getId(): int

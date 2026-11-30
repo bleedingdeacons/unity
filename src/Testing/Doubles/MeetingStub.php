@@ -28,6 +28,8 @@ use Unity\Meetings\Interfaces\Meeting;
  */
 class MeetingStub implements Meeting
 {
+    use KeepsExtendedValues;
+
     private const DAY_NAMES = [
         'Sunday',
         'Monday',
@@ -42,6 +44,7 @@ class MeetingStub implements Meeting
      * @param array<int, string> $types
      * @param array<int, mixed> $contacts
      * @param array<string, mixed> $meta
+     * @param array<string, string> $extendedValues
      */
     public function __construct(
         private int $id = 0,
@@ -59,8 +62,10 @@ class MeetingStub implements Meeting
         private array $meta = [],
         private string $onlineLink = '',
         private string $onlineNotes = '',
-        private string $updated = ''
+        private string $updated = '',
+        array $extendedValues = []
     ) {
+        $this->seedExtendedValues($extendedValues);
     }
 
     public function getId(): int

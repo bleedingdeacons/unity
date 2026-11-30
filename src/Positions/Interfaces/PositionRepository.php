@@ -9,10 +9,14 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+use Unity\Core\Interfaces\ValueLookup;
+
 /**
  * Interface for Position Repository
+ *
+ * @extends ValueLookup<Position>
  */
-interface PositionRepository
+interface PositionRepository extends ValueLookup
 {
     /**
      * Find a position by ID
@@ -21,6 +25,21 @@ interface PositionRepository
      * @return Position|null The position or null if not found
      */
     public function findById(int $id): ?Position;
+
+    /**
+     * Find the one position carrying a stored value
+     *
+     * Matches the value exactly under the given key of the position's
+     * {@see \Unity\Core\Interfaces\KeyValueStoreInterface} store. Null
+     * when no position matches, when more than one does, or when the value
+     * is empty: a lookup by stored value must not guess.
+     *
+     * @param string $key   Stored value key
+     * @param string $value Value to match exactly
+     * @return Position|null
+     * @throws \InvalidArgumentException When the key is not a valid stored value key.
+     */
+    public function findByValue(string $key, string $value): ?Position;
 
     /**
      * Find all positions

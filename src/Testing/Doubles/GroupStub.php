@@ -37,9 +37,12 @@ use Unity\Meetings\Interfaces\Meeting;
  */
 class GroupStub implements Group
 {
+    use KeepsExtendedValues;
+
     /**
      * @param array<int, Meeting> $meetings
      * @param array<int, mixed> $contacts
+     * @param array<string, string> $extendedValues
      */
     public function __construct(
         private int $id = 0,
@@ -58,8 +61,10 @@ class GroupStub implements Group
         private bool $contributionOptions = false,
         private bool $valid = true,
         private string $link = '',
-        private string $updated = ''
+        private string $updated = '',
+        array $extendedValues = []
     ) {
+        $this->seedExtendedValues($extendedValues);
     }
 
     public function getId(): int

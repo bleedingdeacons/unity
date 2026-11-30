@@ -10,14 +10,20 @@ if (!defined('ABSPATH')) {
 }
 
 use Unity\Contacts\Interfaces\Contact;
+use Unity\Core\Interfaces\KeyValueStoreInterface;
 use Unity\Locations\Interfaces\Location;
 
 /**
  * Interface Meeting
  *
  * Defines the contract for Meeting objects.
+ *
+ * Extends {@see KeyValueStoreInterface}: a meeting carries a store of named
+ * values beside its fields, for what a plugin needs to remember about a
+ * meeting that Unity's own fields don't cover. The values are live, not
+ * part of this immutable snapshot.
  */
-interface Meeting
+interface Meeting extends KeyValueStoreInterface
 {
     /**
      * Get meeting ID.

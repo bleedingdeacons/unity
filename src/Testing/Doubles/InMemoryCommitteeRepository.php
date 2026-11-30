@@ -73,6 +73,15 @@ class InMemoryCommitteeRepository implements CommitteeRepository
         return null;
     }
 
+    /**
+     * The one committee whose extended value matches, as the real repository
+     * answers: exact match, null for none, more than one, or an empty value.
+     */
+    public function findByValue(string $key, string $value): ?Committee
+    {
+        return ExtendedValueMatch::one($this->committees, $key, $value);
+    }
+
     public function findBySlug(string $slug): ?Committee
     {
         if ($slug === '') {

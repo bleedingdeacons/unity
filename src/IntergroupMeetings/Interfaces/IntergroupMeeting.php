@@ -9,10 +9,17 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+use Unity\Core\Interfaces\KeyValueStoreInterface;
+
 /**
  * Intergroup Meeting Interface
+ *
+ * Extends {@see KeyValueStoreInterface}: a intergroup meeting carries a store of named
+ * values beside its fields, for what a plugin needs to remember about a
+ * intergroup meeting that Unity's own fields don't cover. The values are live, not
+ * part of this immutable snapshot.
  */
-interface IntergroupMeeting
+interface IntergroupMeeting extends KeyValueStoreInterface
 {
     /**
      * Get the intergroup meeting ID
