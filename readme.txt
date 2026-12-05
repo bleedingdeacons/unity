@@ -3,8 +3,8 @@ Contributors: thebleedingdeacons
 Tags: intergroup, management, meetings, groups, members
 Requires at least: 6.1
 Tested up to: 7.1.1
-Stable tag: 2.100.1
-Build date: 2026/11/30 22:41:05
+Stable tag: 2.100.2
+Build date: 2026/12/05 21:57:55
 Requires PHP: 8.4
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
