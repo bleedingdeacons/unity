@@ -5,7 +5,7 @@
  * Description: An intergroup management plugin.
  * Version: 2.100.2
  * Requires at least: 6.1
- * Requires PHP: 8.4
+ * Requires PHP: 8.6
  * GitHub Plugin URI: https://github.com/bleedingdeacons/unity
  * GitHub Branch: main
  * Author: The Bleeding Deacons

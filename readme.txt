@@ -5,7 +5,7 @@ Requires at least: 6.1
 Tested up to: 7.1.1
 Stable tag: 2.100.2
 Build date: 2026/12/05 21:57:55
-Requires PHP: 8.4
+Requires PHP: 8.6
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
 
@@ -158,7 +158,7 @@ unity/
 
 == Requirements ==
 
-* PHP 8.0 or higher (8.1+ recommended)
+* PHP 8.6 or higher
 * WordPress 6.0 or higher
 * [Advanced Custom Fields](https://www.advancedcustomfields.com/) (recommended — field configuration JSON files are included)
 
