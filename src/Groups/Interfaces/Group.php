@@ -52,6 +52,17 @@ interface Group extends KeyValueStoreInterface
     public function getMeetings(): array;
 
     /**
+     * Check if the group has any active meetings
+     *
+     * A meeting is active when it is published, i.e. its
+     * {@see Meeting::getState()} is 'publish'. Drafts and other unpublished
+     * meetings do not count.
+     *
+     * @return bool True if at least one of the group's meetings is active
+     */
+    public function hasActiveMeetings(): bool;
+
+    /**
      * Get the group's link
      *
      * @return string Link URL

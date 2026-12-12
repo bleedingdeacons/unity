@@ -74,6 +74,15 @@ describe('stubs', function () {
             ))->toBe([10, 11]);
     });
 
+    it('derives whether a group stub has active meetings from its meetings', function () {
+        $draft = new MeetingStub(id: 10, state: 'draft');
+        $published = new MeetingStub(id: 11, state: 'publish');
+
+        expect((new GroupStub())->hasActiveMeetings())->toBeFalse()
+            ->and((new GroupStub(meetings: [$draft]))->hasActiveMeetings())->toBeFalse()
+            ->and((new GroupStub(meetings: [$draft, $published]))->hasActiveMeetings())->toBeTrue();
+    });
+
     it('derives the day name from the day number on a meeting stub', function () {
         expect((new MeetingStub(day: 0))->getDayOfWeek())->toBe('Sunday')
             ->and((new MeetingStub(day: 3))->getDayOfWeek())->toBe('Wednesday')

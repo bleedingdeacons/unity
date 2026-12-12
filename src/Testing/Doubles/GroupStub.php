@@ -30,6 +30,9 @@ use Unity\Meetings\Interfaces\Meeting;
  * real contract, and a double that returned ids would let a consumer ship code
  * that breaks against the live repository.
  *
+ * hasActiveMeetings() is derived from those meetings, so the two cannot
+ * disagree: give a MeetingStub `state: 'publish'` to make its group active.
+ *
  * Not final, for the same reason MemberStub is not: a plugin whose groups are
  * all of one flavour can subclass this to fix its defaults in one place.
  *
@@ -85,6 +88,14 @@ class GroupStub implements Group
     public function getMeetings(): array
     {
         return $this->meetings;
+    }
+
+    public function hasActiveMeetings(): bool
+    {
+        return array_any(
+            $this->meetings,
+            static fn (Meeting $meeting): bool => $meeting->getState() === 'publish'
+        );
     }
 
     public function getLink(): string
