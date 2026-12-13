@@ -50,6 +50,8 @@ interface MemberFactory
      * @param bool   $twelfthStepper               Whether the member is available for 12th-step calls
      * @param bool   $telephoneResponder           Whether the member is available as a telephone responder
      * @param ResponderCertification $responderCertification Certification stage; None unless a telephone responder
+     * @param bool   $telephoneMentor              Whether the member mentors other telephone responders
+     * @param int    $assignedMentor               Member post ID of this member's own mentor, 0 if none
      * @param string             $area           Geographic area covered for 12th-step calls
      * @param array<int, string> $accepts        Forms of contact accepted (checkbox-backed list of option values)
      * @param bool   $gdprAccepted                 Whether the member has accepted the privacy policy
@@ -78,6 +80,8 @@ interface MemberFactory
         bool $twelfthStepper = false,
         bool $telephoneResponder = false,
         ResponderCertification $responderCertification = ResponderCertification::None,
+        bool $telephoneMentor = false,
+        int $assignedMentor = 0,
         string $area = '',
         array $accepts = [],
         bool $gdprAccepted = false,

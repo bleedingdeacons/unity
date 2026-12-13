@@ -38,7 +38,13 @@ use Unity\Members\Interfaces\MemberRepository;
  */
 class CachingMemberRepository implements MemberRepository, CacheBumper
 {
-    private const GROUP = 'unity_members';
+    /**
+     * The suffix is the shape of the cached object. Entries outlive an
+     * upgrade, and one written before Member gained a field comes back with
+     * that property uninitialised, which is an Error on first read. Raise it
+     * whenever Member gains a field.
+     */
+    private const GROUP = 'unity_members_2';
     private const VERSION_KEY = 'members_version';
 
     /**

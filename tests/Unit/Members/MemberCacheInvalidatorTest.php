@@ -23,7 +23,7 @@ const MEMBER_POST_TYPE = 'unity_member';
 
 function memberCacheVersion(InMemoryCache $cache): string
 {
-    $version = $cache->get('members_version', 'unity_members');
+    $version = $cache->get('members_version', 'unity_members_2');
 
     return is_string($version) ? $version : '';
 }

@@ -88,6 +88,27 @@ interface Member extends KeyValueStoreInterface
     public function getResponderCertification(): ResponderCertification;
 
     /**
+     * Whether the member mentors other telephone responders
+     *
+     * Independent of {@see isTelephoneResponder()}: neither ACF field is
+     * conditional on the other.
+     *
+     * @return bool
+     */
+    public function isTelephoneMentor(): bool;
+
+    /**
+     * The member mentoring this one as a telephone responder
+     *
+     * Not to be confused with {@see isTelephoneMentor()}, which is about this
+     * member mentoring others. The backing ACF field is named
+     * `telephone-mentor` and labelled "Assigned Mentor".
+     *
+     * @return int The mentor's member post ID, 0 if none assigned
+     */
+    public function getAssignedMentor(): int;
+
+    /**
      * Geographic area the member covers for 12th-step calls
      *
      * @return string
