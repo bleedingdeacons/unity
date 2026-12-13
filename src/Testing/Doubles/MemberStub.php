@@ -67,6 +67,8 @@ class MemberStub implements Member
         private bool $twelfthStepper = false,
         private bool $telephoneResponder = false,
         private ResponderCertification $responderCertification = ResponderCertification::None,
+        private bool $telephoneMentor = false,
+        private int $assignedMentor = 0,
         private string $area = '',
         private array $accepts = [],
         private bool $gdprAccepted = false,
@@ -163,6 +165,16 @@ class MemberStub implements Member
     public function getResponderCertification(): ResponderCertification
     {
         return $this->responderCertification;
+    }
+
+    public function isTelephoneMentor(): bool
+    {
+        return $this->telephoneMentor;
+    }
+
+    public function getAssignedMentor(): int
+    {
+        return $this->assignedMentor;
     }
 
     public function getArea(): string

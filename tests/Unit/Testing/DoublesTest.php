@@ -53,7 +53,9 @@ describe('MemberStub', function () {
             ->and($member->getAnonymousName())->toBe('')
             ->and($member->isTelephoneResponder())->toBeFalse()
             ->and($member->getAccepts())->toBe([])
-            ->and($member->getResponderCertification())->toBe(ResponderCertification::None);
+            ->and($member->getResponderCertification())->toBe(ResponderCertification::None)
+            ->and($member->isTelephoneMentor())->toBeFalse()
+            ->and($member->getAssignedMentor())->toBe(0);
     });
 
     it('returns what it was named with', function () {
@@ -63,6 +65,8 @@ describe('MemberStub', function () {
             personalEmail: 'alice@example.test',
             telephoneResponder: true,
             responderCertification: ResponderCertification::Certified,
+            telephoneMentor: true,
+            assignedMentor: 12,
             accepts: ['phone', 'email'],
         );
 
@@ -71,6 +75,8 @@ describe('MemberStub', function () {
             ->and($member->getPersonalEmail())->toBe('alice@example.test')
             ->and($member->isTelephoneResponder())->toBeTrue()
             ->and($member->getResponderCertification())->toBe(ResponderCertification::Certified)
+            ->and($member->isTelephoneMentor())->toBeTrue()
+            ->and($member->getAssignedMentor())->toBe(12)
             ->and($member->getAccepts())->toBe(['phone', 'email']);
     });
 
