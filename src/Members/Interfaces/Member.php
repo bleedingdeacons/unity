@@ -90,8 +90,9 @@ interface Member extends KeyValueStoreInterface
     /**
      * Whether the member mentors other telephone responders
      *
-     * Independent of {@see isTelephoneResponder()}: neither ACF field is
-     * conditional on the other.
+     * True only for a telephone responder who is currently certified and is
+     * marked as a mentor; see {@see \Unity\Members\TelephoneMentor}. Losing
+     * either of the first two ends it.
      *
      * @return bool
      */

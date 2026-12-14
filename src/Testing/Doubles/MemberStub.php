@@ -12,6 +12,7 @@ if (!defined('ABSPATH')) {
 use Unity\Members\Interfaces\Member;
 use Unity\Members\PreferredContact;
 use Unity\Members\ResponderCertification;
+use Unity\Members\TelephoneMentor;
 
 /**
  * An inert Member value object for tests.
@@ -169,7 +170,13 @@ class MemberStub implements Member
 
     public function isTelephoneMentor(): bool
     {
-        return $this->telephoneMentor;
+        // Settled the way the real Member settles it, so that a test cannot
+        // pass on a mentor production would never produce.
+        return TelephoneMentor::resolve(
+            $this->telephoneMentor,
+            $this->telephoneResponder,
+            $this->responderCertification
+        );
     }
 
     public function getAssignedMentor(): int
