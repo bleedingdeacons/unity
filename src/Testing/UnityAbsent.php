@@ -50,6 +50,9 @@ final class UnityAbsent
             JSON_THROW_ON_ERROR,
         );
 
+        // An array, so no shell reads it: this PHP, a script of ours, and what a
+        // spec passed in. Never reached by a request, and not in the zip.
+        // nosemgrep: php.lang.security.exec-use.exec-use
         $process = proc_open(
             [PHP_BINARY, dirname(__DIR__, 2) . self::SCRIPT, $request],
             [1 => ['pipe', 'w'], 2 => ['pipe', 'w']],
