@@ -80,6 +80,16 @@ describe('MemberStub', function () {
             ->and($member->getAccepts())->toBe(['phone', 'email']);
     });
 
+    it('is a mentor only as a certified responder', function () {
+        $member = new MemberStub(
+            telephoneResponder: true,
+            responderCertification: ResponderCertification::Pending,
+            telephoneMentor: true,
+        );
+
+        expect($member->isTelephoneMentor())->toBeFalse();
+    });
+
     it('keeps extended values, sorted by key, and keeps their case', function () {
         $member = new MemberStub(extendedValues: ['Zeta' => 'z']);
 
