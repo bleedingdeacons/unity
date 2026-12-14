@@ -10,66 +10,26 @@ if (!defined('ABSPATH')) {
 }
 
 /**
- * Intergroup Meeting Officer Attendance Repository Interface
+ * The officers who attended each intergroup meeting.
+ *
+ * The subject is the ID of the service position, not of the member holding it,
+ * although the column and the record both call it the officer ID.
+ *
+ * findAll() and count() match `intergroup_meeting_id`, `meeting_label`,
+ * `officer_id`, `position_name` and `officer_name`.
+ *
+ * @extends AttendanceRepository<IntergroupMeetingOfficerAttendance>
  */
-interface IntergroupMeetingOfficerAttendanceRepository
+interface IntergroupMeetingOfficerAttendanceRepository extends AttendanceRepository
 {
-    /**
-     * Find an officer attendance record by ID.
-     *
-     * @param int $id Attendance record ID
-     * @return IntergroupMeetingOfficerAttendance|null
-     */
     public function findById(int $id): ?IntergroupMeetingOfficerAttendance;
 
     /**
-     * Find all officer attendance records matching the given arguments.
+     * Insert the record, or update it when it already has an ID.
      *
-     * @param array<string, mixed> $args Query arguments
-     * @return array<IntergroupMeetingOfficerAttendance>
-     */
-    public function findAll(array $args = []): array;
-
-    /**
-     * Find all officer attendance records for a specific intergroup meeting.
-     *
-     * @param int $intergroupMeetingId
-     * @return array<IntergroupMeetingOfficerAttendance>
-     */
-    public function findByIntergroupMeeting(int $intergroupMeetingId): array;
-
-    /**
-     * Get total count of officer attendance records matching criteria.
-     *
-     * @param array<string, mixed> $args Query arguments
-     * @return int Total count
-     */
-    public function count(array $args = []): int;
-
-    /**
-     * Save an officer attendance record.
-     *
-     * @param IntergroupMeetingOfficerAttendance $attendance
-     * @return bool Success status
+     * @return bool False when it failed, or the officer is already recorded
      */
     public function save(IntergroupMeetingOfficerAttendance $attendance): bool;
-
-    /**
-     * Delete an officer attendance record.
-     *
-     * @param int $id Attendance record ID
-     * @return bool Success status
-     */
-    public function delete(int $id): bool;
-
-    /**
-     * Delete the officer attendance record for a specific officer at a specific intergroup meeting.
-     *
-     * @param int $intergroupMeetingId
-     * @param int $officerId
-     * @return bool Success status
-     */
-    public function deleteByIntergroupMeetingAndOfficer(int $intergroupMeetingId, int $officerId): bool;
 
     /**
      * Update the position name and officer name on the attendance record
@@ -79,22 +39,10 @@ interface IntergroupMeetingOfficerAttendanceRepository
      * of an intergroup meeting so that the attendance record stays in sync.
      *
      * @param int    $intergroupMeetingId The intergroup meeting ID
-     * @param int    $officerId           The officer (member) ID
+     * @param int    $officerId           The officer ID the record is kept under
      * @param string $positionName        New position name (plain text)
      * @param string $officerName         New officer name (plain text)
      * @return int Number of rows updated
      */
     public function updateByMeetingAndOfficer(int $intergroupMeetingId, int $officerId, string $positionName, string $officerName): int;
-
-    /**
-     * Check whether an attendance record already exists for an officer at a meeting.
-     *
-     * Uses a lightweight COUNT query against the unique index so the check is
-     * performed at the database level rather than in application memory.
-     *
-     * @param int $intergroupMeetingId
-     * @param int $officerId
-     * @return bool True if a record already exists
-     */
-    public function existsForMeetingAndOfficer(int $intergroupMeetingId, int $officerId): bool;
 }

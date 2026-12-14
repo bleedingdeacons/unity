@@ -10,85 +10,21 @@ if (!defined('ABSPATH')) {
 }
 
 /**
- * Intergroup Meeting Attendance Repository Interface
+ * The groups that attended each intergroup meeting. The subject is a group ID.
+ *
+ * findAll() and count() match `intergroup_meeting_id`, `meeting_label`,
+ * `group_id`, `member_id`, `meeting_group` and `gsr_name`.
+ *
+ * @extends AttendanceRepository<IntergroupMeetingGroupAttendance>
  */
-interface IntergroupMeetingGroupAttendanceRepository
+interface IntergroupMeetingGroupAttendanceRepository extends AttendanceRepository
 {
-    /**
-     * Find an attendance record by ID.
-     *
-     * @param int $id Attendance record ID
-     * @return IntergroupMeetingGroupAttendance|null
-     */
     public function findById(int $id): ?IntergroupMeetingGroupAttendance;
 
     /**
-     * Find all attendance records matching the given arguments.
+     * Insert the record, or update it when it already has an ID.
      *
-     * @param array<string, mixed> $args Query arguments
-     * @return array<IntergroupMeetingGroupAttendance>
-     */
-    public function findAll(array $args = []): array;
-
-    /**
-     * Find all attendance records for a specific intergroup meeting.
-     *
-     * @param int $intergroupMeetingId
-     * @return array<IntergroupMeetingGroupAttendance>
-     */
-    public function findByIntergroupMeeting(int $intergroupMeetingId): array;
-
-    /**
-     * Get total count of attendance records matching criteria.
-     *
-     * @param array<string, mixed> $args Query arguments
-     * @return int Total count
-     */
-    public function count(array $args = []): int;
-
-    /**
-     * Save an attendance record.
-     *
-     * @param IntergroupMeetingGroupAttendance $attendance
-     * @return bool Success status
+     * @return bool False when it failed, or the group is already recorded
      */
     public function save(IntergroupMeetingGroupAttendance $attendance): bool;
-
-    /**
-     * Delete an attendance record.
-     *
-     * @param int $id Attendance record ID
-     * @return bool Success status
-     */
-    public function delete(int $id): bool;
-
-    /**
-     * Delete the attendance record for a specific member at a specific intergroup meeting.
-     *
-     * @param int $intergroupMeetingId
-     * @param int $memberId
-     * @return bool Success status
-     */
-    public function deleteByIntergroupMeetingAndMember(int $intergroupMeetingId, int $memberId): bool;
-
-    /**
-     * Delete the attendance record for a specific group at a specific intergroup meeting.
-     *
-     * @param int $intergroupMeetingId
-     * @param int $groupId
-     * @return bool Success status
-     */
-    public function deleteByIntergroupMeetingAndGroup(int $intergroupMeetingId, int $groupId): bool;
-
-    /**
-     * Check whether an attendance record already exists for a group at a meeting.
-     *
-     * Uses a lightweight COUNT query against the unique index so the check is
-     * performed at the database level rather than in application memory.
-     *
-     * @param int $intergroupMeetingId
-     * @param int $groupId
-     * @return bool True if a record already exists
-     */
-    public function existsForMeetingAndGroup(int $intergroupMeetingId, int $groupId): bool;
 }

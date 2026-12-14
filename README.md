@@ -221,7 +221,7 @@ The following interfaces **must** be registered by the consuming site via `unity
 
 **Factories:** `ContactFactory`, `GroupFactory`, `LocationFactory`, `MeetingFactory`, `MemberFactory`, `PositionFactory`, `IntergroupMeetingFactory`, `IntergroupMeetingGroupAttendanceFactory`, `IntergroupMeetingOfficerAttendanceFactory`
 
-**Repositories:** `GroupRepository`, `LocationRepository`, `MeetingRepository`, `MemberRepository`, `PositionRepository`, `IntergroupMeetingRepository`, `IntergroupMeetingGroupAttendanceRepository`, `IntergroupMeetingOfficerAttendanceRepository`
+**Repositories:** `GroupRepository`, `LocationRepository`, `MeetingRepository`, `MemberRepository`, `PositionRepository`, `IntergroupMeetingRepository`, `AttendanceRepository`, `IntergroupMeetingGroupAttendanceRepository`, `IntergroupMeetingOfficerAttendanceRepository`
 
 **Change Trackers:** `GroupChangeTracker`, `MemberChangeTracker`, `PositionChangeTracker`
 
