@@ -14,20 +14,6 @@ class TraitLoggerHost
     use HasLogger;
 }
 
-/** A class that keeps its lines when Sentinel is not there. */
-class KeepsLinesLoggerHost
-{
-    use HasLogger;
-
-    /** @var list<array{string, string, array<string, mixed>}> */
-    public static array $kept = [];
-
-    protected static function logWithoutSentinel(string $level, string $message, array $context): void
-    {
-        self::$kept[] = [$level, $message, $context];
-    }
-}
-
 /*
  * Tests for the {@see HasLogger} trait — the safe logging façade that resolves
  * a Sentinel log channel via wp_log() and no-ops when it is unavailable. The
@@ -86,26 +72,4 @@ it('forwards every level to the channel', function () {
 
     expect($channel->levels())
         ->toBe(['emergency', 'alert', 'critical', 'error', 'warning', 'notice', 'info', 'debug']);
-});
-
-it('drops the line when Sentinel is not there', function () {
-    Functions\when('wp_log')->justReturn(null);
-
-    TraitLoggerHost::logError('m');
-
-    expect(TraitLoggerHost::log())->toBeNull();
-});
-
-it('lets the using class keep every level when Sentinel is not there', function () {
-    Functions\when('wp_log')->justReturn(null);
-    KeepsLinesLoggerHost::$kept = [];
-
-    foreach (['Emergency', 'Alert', 'Critical', 'Error', 'Warning', 'Notice', 'Info', 'Debug'] as $level) {
-        KeepsLinesLoggerHost::{'log' . $level}('m', ['k' => 'v']);
-    }
-
-    expect(KeepsLinesLoggerHost::$kept)->toBe(array_map(
-        static fn (string $level): array => [$level, 'm', ['k' => 'v']],
-        ['emergency', 'alert', 'critical', 'error', 'warning', 'notice', 'info', 'debug'],
-    ));
 });

@@ -9,16 +9,11 @@ if (!defined('ABSPATH')) {
 }
 
 /**
- * Safe logging for Unity and every plugin that requires it.
+ * Safe logging trait — silently no-ops if the shared logger mu-plugin
+ * (deployed by Sentinel) is not available.
  *
- * Goes through the shared logger Sentinel deploys, and does nothing when
- * that is not there. Override logChannel() to name the plugin, and
- * logWithoutSentinel() to put the lines somewhere else on such a site.
- *
- * A class using this cannot be loaded until Unity has been. Most plugins are
- * loaded before Unity, and all of them still are when its kill switch is on,
- * so a plugin's main file may only reach such a class from `unity/loaded`
- * or `unity/register_services`. {@see \Unity\Testing\UnityAbsent} tests that.
+ * This file is a local copy so the trait resolves via this plugin's own
+ * autoloader with no cross-plugin dependency at class-load time.
  */
 trait HasLogger
 {
@@ -41,80 +36,48 @@ trait HasLogger
     /** @param array<string, mixed> $context */
     public static function logEmergency(string $message, array $context = []): void
     {
-        self::writeLog('emergency', $message, $context);
+        static::log()?->emergency($message, $context);
     }
 
     /** @param array<string, mixed> $context */
     public static function logAlert(string $message, array $context = []): void
     {
-        self::writeLog('alert', $message, $context);
+        static::log()?->alert($message, $context);
     }
 
     /** @param array<string, mixed> $context */
     public static function logCritical(string $message, array $context = []): void
     {
-        self::writeLog('critical', $message, $context);
+        static::log()?->critical($message, $context);
     }
 
     /** @param array<string, mixed> $context */
     public static function logError(string $message, array $context = []): void
     {
-        self::writeLog('error', $message, $context);
+        static::log()?->error($message, $context);
     }
 
     /** @param array<string, mixed> $context */
     public static function logWarning(string $message, array $context = []): void
     {
-        self::writeLog('warning', $message, $context);
+        static::log()?->warning($message, $context);
     }
 
     /** @param array<string, mixed> $context */
     public static function logNotice(string $message, array $context = []): void
     {
-        self::writeLog('notice', $message, $context);
+        static::log()?->notice($message, $context);
     }
 
     /** @param array<string, mixed> $context */
     public static function logInfo(string $message, array $context = []): void
     {
-        self::writeLog('info', $message, $context);
+        static::log()?->info($message, $context);
     }
 
     /** @param array<string, mixed> $context */
     public static function logDebug(string $message, array $context = []): void
     {
-        self::writeLog('debug', $message, $context);
-    }
-
-    /**
-     * Where a line goes when Sentinel's logger is not there: nowhere, unless
-     * the using class says otherwise.
-     *
-     * @param array<string, mixed> $context
-     */
-    protected static function logWithoutSentinel(string $level, string $message, array $context): void
-    {
-    }
-
-    /** @param array<string, mixed> $context */
-    private static function writeLog(string $level, string $message, array $context): void
-    {
-        $channel = static::log();
-
-        if ($channel === null) {
-            static::logWithoutSentinel($level, $message, $context);
-            return;
-        }
-
-        match ($level) {
-            'emergency' => $channel->emergency($message, $context),
-            'alert' => $channel->alert($message, $context),
-            'critical' => $channel->critical($message, $context),
-            'error' => $channel->error($message, $context),
-            'warning' => $channel->warning($message, $context),
-            'notice' => $channel->notice($message, $context),
-            'info' => $channel->info($message, $context),
-            default => $channel->debug($message, $context),
-        };
+        static::log()?->debug($message, $context);
     }
 }
