@@ -5,7 +5,7 @@ declare(strict_types=1);
 // Pest configuration.
 //
 // The split tests/TestCase.php describes still holds. A test that reaches
-// WordPress — the wp_cache_* adapter, wp_log(), the post and meta hooks, the
+// WordPress — the wp_cache_* adapter, the post and meta hooks, the
 // Plugin façade's register_deactivation_hook() — has to run on
 // Unity\Tests\TestCase, which wraps wp-mocks' and resets the global Plugin
 // instance after each test. Brain Monkey only defines its functions inside
@@ -21,7 +21,6 @@ declare(strict_types=1);
 use Unity\Tests\TestCase;
 
 pest()->extend(TestCase::class)->in(
-    'Unit/Logger',
     'Unit/Meetings',
     'Unit/Testing',
     'Unit/PluginTest.php',

@@ -45,7 +45,7 @@ use Unity\Positions\Interfaces\PositionRepository;
  */
 class Plugin
 {
-    use \Unity\Logger\HasLogger;
+    use \Scribe\HasLogger;
 
     protected static function logChannel(): string
     {

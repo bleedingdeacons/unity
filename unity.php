@@ -114,8 +114,8 @@ add_action('plugins_loaded', function () {
                     echo '<div class="notice notice-error is-dismissible"><p><strong>Unity Plugin Error:</strong> Services not registered.</p></div>';
                 });
             }
-            function_exists('wp_log')
-                ? wp_log('unity')->error('Unity Plugin Error: Services not registered - no hooks listening to unity/register_services.')
+            class_exists(\Scribe\LoggerRegistry::class)
+                ? \Scribe\LoggerRegistry::channel('unity')->error('Unity Plugin Error: Services not registered - no hooks listening to unity/register_services.')
                 : error_log('Unity Plugin Error: Services not registered - no hooks listening to unity/register_services.');
         }
 
@@ -125,8 +125,8 @@ add_action('plugins_loaded', function () {
         try {
             \Unity\Plugin::initServices();
         } catch (\Throwable $e) {
-            function_exists('wp_log')
-                ? wp_log('unity')->error('Unity Plugin Service Error: ' . $e->getMessage(), ['exception' => $e->getMessage(), 'trace' => $e->getTraceAsString()])
+            class_exists(\Scribe\LoggerRegistry::class)
+                ? \Scribe\LoggerRegistry::channel('unity')->error('Unity Plugin Service Error: ' . $e->getMessage(), ['exception' => $e->getMessage(), 'trace' => $e->getTraceAsString()])
                 : error_log('Unity Plugin Service Error: ' . $e->getMessage());
 
             if (is_admin()) {
@@ -162,8 +162,8 @@ add_action('plugins_loaded', function () {
         try {
             \Unity\Plugin::getInstance()->validateRegistrations();
         } catch (\Throwable $e) {
-            function_exists('wp_log')
-                ? wp_log('unity')->error('Unity Registration Error: ' . $e->getMessage(), ['exception' => $e->getMessage()])
+            class_exists(\Scribe\LoggerRegistry::class)
+                ? \Scribe\LoggerRegistry::channel('unity')->error('Unity Registration Error: ' . $e->getMessage(), ['exception' => $e->getMessage()])
                 : error_log('Unity Registration Error: ' . $e->getMessage());
 
             if (is_admin()) {
@@ -177,8 +177,8 @@ add_action('plugins_loaded', function () {
             }
         }
     } catch (\Exception $e) {
-        function_exists('wp_log')
-            ? wp_log('unity')->error('Unity Plugin Initialization Error: ' . $e->getMessage(), ['exception' => $e->getMessage(), 'trace' => $e->getTraceAsString()])
+        class_exists(\Scribe\LoggerRegistry::class)
+            ? \Scribe\LoggerRegistry::channel('unity')->error('Unity Plugin Initialization Error: ' . $e->getMessage(), ['exception' => $e->getMessage(), 'trace' => $e->getTraceAsString()])
             : error_log('Unity Plugin Initialization Error: ' . $e->getMessage());
 
         if (is_admin()) {
@@ -193,8 +193,8 @@ add_action('plugins_loaded', function () {
 
         return;
     } catch (\Throwable $e) {
-        function_exists('wp_log')
-            ? wp_log('unity')->critical('Unity Plugin Fatal Error: ' . $e->getMessage(), ['exception' => $e->getMessage(), 'trace' => $e->getTraceAsString()])
+        class_exists(\Scribe\LoggerRegistry::class)
+            ? \Scribe\LoggerRegistry::channel('unity')->critical('Unity Plugin Fatal Error: ' . $e->getMessage(), ['exception' => $e->getMessage(), 'trace' => $e->getTraceAsString()])
             : error_log('Unity Plugin Fatal Error: ' . $e->getMessage());
 
         if (is_admin()) {

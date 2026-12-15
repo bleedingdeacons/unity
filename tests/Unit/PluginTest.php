@@ -44,8 +44,6 @@ it('wraps a supplied container verbatim', function () {
 });
 
 it('resolves the four trackers exactly once in initializeServices', function () {
-    Functions\when('wp_log')->justReturn(null); // logDebug no-ops
-
     $container = Mockery::mock(Container::class);
     foreach (
         [
@@ -77,8 +75,6 @@ it('creates the default and registers the deactivation hook in initContainer', f
 });
 
 it('resolves services on the seeded default instance in init', function () {
-    Functions\when('wp_log')->justReturn(null);
-
     $container = Mockery::mock(Container::class);
     $container->shouldReceive('get')->times(4)->andReturn(new stdClass());
 
