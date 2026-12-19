@@ -42,10 +42,10 @@ class CachingMemberRepository implements MemberRepository, CacheBumper
      * The suffix is the shape of the cached object. Entries outlive an
      * upgrade, and one written before Member gained a field comes back with
      * that property uninitialised, which is an Error on first read. Raise it
-     * whenever Member gains a field, or derives one differently: an entry
+     * whenever Member gains or renames a field, or derives one differently: an entry
      * written under the old rule would otherwise answer by it until it expired.
      */
-    private const GROUP = 'unity_members_3';
+    private const GROUP = 'unity_members_4';
     private const VERSION_KEY = 'members_version';
 
     /**

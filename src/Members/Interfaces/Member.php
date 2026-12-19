@@ -88,26 +88,26 @@ interface Member extends KeyValueStoreInterface
     public function getResponderCertification(): ResponderCertification;
 
     /**
-     * Whether the member mentors other telephone responders
+     * Whether the member is a panellist for other telephone responders
      *
      * True only for a telephone responder who is currently certified and is
-     * marked as a mentor; see {@see \Unity\Members\TelephoneMentor}. Losing
+     * marked as a panellist; see {@see \Unity\Members\TelephonePanellist}. Losing
      * either of the first two ends it.
      *
      * @return bool
      */
-    public function isTelephoneMentor(): bool;
+    public function isTelephonePanellist(): bool;
 
     /**
-     * The member mentoring this one as a telephone responder
+     * The panellist assigned to this member as a telephone responder
      *
-     * Not to be confused with {@see isTelephoneMentor()}, which is about this
-     * member mentoring others. The backing ACF field is named
-     * `telephone-mentor` and labelled "Assigned Mentor".
+     * Not to be confused with {@see isTelephonePanellist()}, which is about this
+     * member being a panellist for others. The backing ACF field is named
+     * `telephone-panellist` and labelled "Assigned Panellist".
      *
-     * @return int The mentor's member post ID, 0 if none assigned
+     * @return int The panellist's member post ID, 0 if none assigned
      */
-    public function getAssignedMentor(): int;
+    public function getAssignedPanellist(): int;
 
     /**
      * Geographic area the member covers for 12th-step calls

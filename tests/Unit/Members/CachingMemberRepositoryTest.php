@@ -25,9 +25,9 @@ use Unity\Testing\Doubles\MemberStub;
  */
 function evictMember(InMemoryCache $cache, int $id): void
 {
-    $version = $cache->get('members_version', 'unity_members_3');
+    $version = $cache->get('members_version', 'unity_members_4');
 
-    $cache->evict('member_' . $id . ':' . (is_string($version) ? $version : ''), 'unity_members_3');
+    $cache->evict('member_' . $id . ':' . (is_string($version) ? $version : ''), 'unity_members_4');
 }
 
 /**
@@ -287,7 +287,7 @@ it('does not resurrect stale members when the version is evicted', function () {
     // version counter is as evictable as anything else. Regenerating it
     // from a fixed starting point would bring the pre-bump entries back
     // into reach — the stale member returning because the cache filled up.
-    $this->cache->evict('members_version', 'unity_members_3');
+    $this->cache->evict('members_version', 'unity_members_4');
 
     $member = $this->repository->findById(1);
 
