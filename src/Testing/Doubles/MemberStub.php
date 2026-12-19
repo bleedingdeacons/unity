@@ -12,7 +12,7 @@ if (!defined('ABSPATH')) {
 use Unity\Members\Interfaces\Member;
 use Unity\Members\PreferredContact;
 use Unity\Members\ResponderCertification;
-use Unity\Members\TelephoneMentor;
+use Unity\Members\TelephonePanellist;
 
 /**
  * An inert Member value object for tests.
@@ -68,8 +68,8 @@ class MemberStub implements Member
         private bool $twelfthStepper = false,
         private bool $telephoneResponder = false,
         private ResponderCertification $responderCertification = ResponderCertification::None,
-        private bool $telephoneMentor = false,
-        private int $assignedMentor = 0,
+        private bool $telephonePanellist = false,
+        private int $assignedPanellist = 0,
         private string $area = '',
         private array $accepts = [],
         private bool $gdprAccepted = false,
@@ -168,20 +168,20 @@ class MemberStub implements Member
         return $this->responderCertification;
     }
 
-    public function isTelephoneMentor(): bool
+    public function isTelephonePanellist(): bool
     {
         // Settled the way the real Member settles it, so that a test cannot
-        // pass on a mentor production would never produce.
-        return TelephoneMentor::resolve(
-            $this->telephoneMentor,
+        // pass on a panellist production would never produce.
+        return TelephonePanellist::resolve(
+            $this->telephonePanellist,
             $this->telephoneResponder,
             $this->responderCertification
         );
     }
 
-    public function getAssignedMentor(): int
+    public function getAssignedPanellist(): int
     {
-        return $this->assignedMentor;
+        return $this->assignedPanellist;
     }
 
     public function getArea(): string

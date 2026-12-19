@@ -73,8 +73,8 @@ interface MemberRevisor
      * @param bool|null               $twelfthStepper             Available for 12th-step calls
      * @param bool|null               $telephoneResponder         Available as a telephone responder
      * @param ResponderCertification|null $responderCertification Certification stage
-     * @param bool|null               $telephoneMentor            Mentors other telephone responders; ignored unless a certified responder
-     * @param int|null                $assignedMentor             Member post ID of their own mentor, 0 for none
+     * @param bool|null               $telephonePanellist         Panellist for other telephone responders; ignored unless a certified responder
+     * @param int|null                $assignedPanellist          Member post ID of their own panellist, 0 for none
      * @param string|null             $area                       Geographic area covered
      * @param array<int, string>|null $accepts                    Forms of contact accepted
      * @param bool|null               $gdprAccepted               Privacy policy accepted
@@ -100,8 +100,8 @@ interface MemberRevisor
         ?bool $twelfthStepper = null,
         ?bool $telephoneResponder = null,
         ?ResponderCertification $responderCertification = null,
-        ?bool $telephoneMentor = null,
-        ?int $assignedMentor = null,
+        ?bool $telephonePanellist = null,
+        ?int $assignedPanellist = null,
         ?string $area = null,
         ?array $accepts = null,
         ?bool $gdprAccepted = null,

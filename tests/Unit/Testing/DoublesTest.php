@@ -54,8 +54,8 @@ describe('MemberStub', function () {
             ->and($member->isTelephoneResponder())->toBeFalse()
             ->and($member->getAccepts())->toBe([])
             ->and($member->getResponderCertification())->toBe(ResponderCertification::None)
-            ->and($member->isTelephoneMentor())->toBeFalse()
-            ->and($member->getAssignedMentor())->toBe(0);
+            ->and($member->isTelephonePanellist())->toBeFalse()
+            ->and($member->getAssignedPanellist())->toBe(0);
     });
 
     it('returns what it was named with', function () {
@@ -65,8 +65,8 @@ describe('MemberStub', function () {
             personalEmail: 'alice@example.test',
             telephoneResponder: true,
             responderCertification: ResponderCertification::Certified,
-            telephoneMentor: true,
-            assignedMentor: 12,
+            telephonePanellist: true,
+            assignedPanellist: 12,
             accepts: ['phone', 'email'],
         );
 
@@ -75,19 +75,19 @@ describe('MemberStub', function () {
             ->and($member->getPersonalEmail())->toBe('alice@example.test')
             ->and($member->isTelephoneResponder())->toBeTrue()
             ->and($member->getResponderCertification())->toBe(ResponderCertification::Certified)
-            ->and($member->isTelephoneMentor())->toBeTrue()
-            ->and($member->getAssignedMentor())->toBe(12)
+            ->and($member->isTelephonePanellist())->toBeTrue()
+            ->and($member->getAssignedPanellist())->toBe(12)
             ->and($member->getAccepts())->toBe(['phone', 'email']);
     });
 
-    it('is a mentor only as a certified responder', function () {
+    it('is a panellist only as a certified responder', function () {
         $member = new MemberStub(
             telephoneResponder: true,
             responderCertification: ResponderCertification::Pending,
-            telephoneMentor: true,
+            telephonePanellist: true,
         );
 
-        expect($member->isTelephoneMentor())->toBeFalse();
+        expect($member->isTelephonePanellist())->toBeFalse();
     });
 
     it('keeps extended values, sorted by key, and keeps their case', function () {
