@@ -14,7 +14,8 @@ use Unity\Members\ResponderCertification;
 
 it('resolves a known ACF value to its case', function () {
     expect(ResponderCertification::fromAcfValue('Certified'))->toBe(ResponderCertification::Certified)
-        ->and(ResponderCertification::fromAcfValue('In Training'))->toBe(ResponderCertification::InTraining);
+        ->and(ResponderCertification::fromAcfValue('In Training'))->toBe(ResponderCertification::InTraining)
+        ->and(ResponderCertification::fromAcfValue('Suspended'))->toBe(ResponderCertification::Suspended);
 });
 
 it('falls back to none for unusable values', function (mixed $value) {
@@ -37,9 +38,16 @@ it('counts only certified as certified', function () {
         ResponderCertification::Applied,
         ResponderCertification::InTraining,
         ResponderCertification::Pending,
+        ResponderCertification::Suspended,
         ] as $stage
     ) {
         expect($stage->isCertified())->toBeFalse($stage->name . ' must not count as certified');
+    }
+});
+
+it('counts only suspended as suspended', function () {
+    foreach (ResponderCertification::cases() as $stage) {
+        expect($stage->isSuspended())->toBe($stage === ResponderCertification::Suspended, $stage->name);
     }
 });
 

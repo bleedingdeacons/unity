@@ -18,9 +18,10 @@ if (!defined('ABSPATH')) {
  * without changing the field export (and migrating the stored postmeta)
  * will make every existing member fall back to {@see self::None}.
  *
- * A member who is not a telephone responder is {@see self::None}: ACF
- * stores nothing for a conditionally hidden field, so absent and
- * "not started" are the same state.
+ * A member who has never been a telephone responder is {@see self::None}:
+ * ACF stores nothing for a conditionally hidden field, so absent and
+ * "not started" are the same state. One who stops being a responder keeps
+ * the stage they had, so a suspension outlasts the role.
  */
 enum ResponderCertification: string
 {
@@ -29,6 +30,7 @@ enum ResponderCertification: string
     case InTraining = 'In Training';
     case Pending = 'Pending';
     case Certified = 'Certified';
+    case Suspended = 'Suspended';
 
     /**
      * Resolve a raw ACF value to a case, falling back to {@see self::None}.
@@ -52,11 +54,24 @@ enum ResponderCertification: string
      *
      * Deliberately narrow: only {@see self::Certified} qualifies. Every
      * earlier stage ({@see self::Applied}, {@see self::InTraining},
-     * {@see self::Pending}) is still in progress, not yet certified.
+     * {@see self::Pending}) is still in progress, not yet certified, and
+     * {@see self::Suspended} is a certification withdrawn.
      */
     public function isCertified(): bool
     {
         return $this === self::Certified;
+    }
+
+    /**
+     * Whether the member has been suspended.
+     *
+     * Unlike the other stages short of {@see self::Certified}, this one takes
+     * something away: callers refuse a suspended member access that another
+     * role would otherwise give them.
+     */
+    public function isSuspended(): bool
+    {
+        return $this === self::Suspended;
     }
 
     /**
