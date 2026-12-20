@@ -237,7 +237,8 @@ class MemberStub implements Member
 
     public function getAvailability(): array
     {
-        return $this->availability;
+        // As production does, so that no test relies on an empty list.
+        return Availability::resolve($this->availability);
     }
 
     public function getUpdated(): string

@@ -85,7 +85,7 @@ interface MemberRevisor
      * @param string|null             $gdprAcceptanceStatement    The exact statement accepted
      * @param bool|null               $verified                   Whether somebody has checked who they are
      * @param bool|null               $hasTransport               Whether they have their own transport
-     * @param array<int, Availability>|null $availability         When they are available; [] clears it
+     * @param array<int, Availability>|null $availability         When they are available; [] for all times
      */
     public function revise(
         Member $base,

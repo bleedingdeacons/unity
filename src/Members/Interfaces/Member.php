@@ -186,10 +186,10 @@ interface Member extends KeyValueStoreInterface
     /**
      * When the member is available for service
      *
-     * Empty when nothing is ticked, which says only that nobody has recorded
-     * it, not that the member is never available.
+     * Never empty: a member with nothing set is available at all times. All is
+     * never beside another time; see {@see Availability::resolve()}.
      *
-     * @return array<int, Availability>
+     * @return non-empty-list<Availability>
      */
     public function getAvailability(): array;
 
