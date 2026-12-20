@@ -9,6 +9,7 @@ use InvalidArgumentException;
 use Unity\Core\DependencyNotRegisteredException;
 use Unity\Core\Interfaces\KeyValueStoreInterface;
 use Unity\Core\Interfaces\ValueLookup;
+use Unity\Members\Availability;
 use Unity\Members\Interfaces\Member;
 use Unity\Members\Interfaces\MemberRepository;
 use Unity\Members\ResponderCertification;
@@ -56,7 +57,9 @@ describe('MemberStub', function () {
             ->and($member->getResponderCertification())->toBe(ResponderCertification::None)
             ->and($member->isTelephonePanellist())->toBeFalse()
             ->and($member->getAssignedPanellist())->toBe(0)
-            ->and($member->isVerified())->toBeTrue();
+            ->and($member->isVerified())->toBeTrue()
+            ->and($member->hasTransport())->toBeFalse()
+            ->and($member->getAvailability())->toBe([]);
     });
 
     it('returns what it was named with', function () {
@@ -70,6 +73,8 @@ describe('MemberStub', function () {
             assignedPanellist: 12,
             accepts: ['phone', 'email'],
             verified: false,
+            hasTransport: true,
+            availability: [Availability::Evening],
         );
 
         expect($member->getId())->toBe(7)
@@ -80,7 +85,9 @@ describe('MemberStub', function () {
             ->and($member->isTelephonePanellist())->toBeTrue()
             ->and($member->getAssignedPanellist())->toBe(12)
             ->and($member->getAccepts())->toBe(['phone', 'email'])
-            ->and($member->isVerified())->toBeFalse();
+            ->and($member->isVerified())->toBeFalse()
+            ->and($member->hasTransport())->toBeTrue()
+            ->and($member->getAvailability())->toBe([Availability::Evening]);
     });
 
     it('is a panellist only as a certified responder', function () {

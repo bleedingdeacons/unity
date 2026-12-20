@@ -45,7 +45,7 @@ class CachingMemberRepository implements MemberRepository, CacheBumper
      * whenever Member gains or renames a field, or derives one differently: an entry
      * written under the old rule would otherwise answer by it until it expired.
      */
-    private const GROUP = 'unity_members_5';
+    private const GROUP = 'unity_members_6';
     private const VERSION_KEY = 'members_version';
 
     /**

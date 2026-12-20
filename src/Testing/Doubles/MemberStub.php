@@ -9,6 +9,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+use Unity\Members\Availability;
 use Unity\Members\Interfaces\Member;
 use Unity\Members\PreferredContact;
 use Unity\Members\ResponderCertification;
@@ -49,6 +50,7 @@ class MemberStub implements Member
     /**
      * @param array<int, string> $accepts
      * @param array<string, string> $extendedValues
+     * @param array<int, Availability> $availability
      */
     public function __construct(
         private int $id = 0,
@@ -79,7 +81,9 @@ class MemberStub implements Member
         private string $gdprAcceptanceStatement = '',
         private string $updated = '',
         array $extendedValues = [],
-        private bool $verified = true
+        private bool $verified = true,
+        private bool $hasTransport = false,
+        private array $availability = []
     ) {
         $this->seedExtendedValues($extendedValues);
     }
@@ -224,6 +228,16 @@ class MemberStub implements Member
     public function isVerified(): bool
     {
         return $this->verified;
+    }
+
+    public function hasTransport(): bool
+    {
+        return $this->hasTransport;
+    }
+
+    public function getAvailability(): array
+    {
+        return $this->availability;
     }
 
     public function getUpdated(): string
