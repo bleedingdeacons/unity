@@ -55,7 +55,8 @@ describe('MemberStub', function () {
             ->and($member->getAccepts())->toBe([])
             ->and($member->getResponderCertification())->toBe(ResponderCertification::None)
             ->and($member->isTelephonePanellist())->toBeFalse()
-            ->and($member->getAssignedPanellist())->toBe(0);
+            ->and($member->getAssignedPanellist())->toBe(0)
+            ->and($member->isVerified())->toBeTrue();
     });
 
     it('returns what it was named with', function () {
@@ -68,6 +69,7 @@ describe('MemberStub', function () {
             telephonePanellist: true,
             assignedPanellist: 12,
             accepts: ['phone', 'email'],
+            verified: false,
         );
 
         expect($member->getId())->toBe(7)
@@ -77,7 +79,8 @@ describe('MemberStub', function () {
             ->and($member->getResponderCertification())->toBe(ResponderCertification::Certified)
             ->and($member->isTelephonePanellist())->toBeTrue()
             ->and($member->getAssignedPanellist())->toBe(12)
-            ->and($member->getAccepts())->toBe(['phone', 'email']);
+            ->and($member->getAccepts())->toBe(['phone', 'email'])
+            ->and($member->isVerified())->toBeFalse();
     });
 
     it('is a panellist only as a certified responder', function () {

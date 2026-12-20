@@ -60,6 +60,7 @@ interface MemberFactory
      * @param string $gdprAcceptanceMethod         How acceptance was captured (e.g. "web-form", "import", "manual")
      * @param string $gdprAcceptanceStatement      The exact statement the member accepted
      * @param string $updated                      Last updated datetime (Y-m-d H:i:s or '')
+     * @param bool   $verified                     Whether somebody has checked who they are; see {@see Member::isVerified()}
      * @return Member
      */
     public function createNew(
@@ -89,6 +90,7 @@ interface MemberFactory
         string $gdprAcceptanceVersion = '',
         string $gdprAcceptanceMethod = '',
         string $gdprAcceptanceStatement = '',
-        string $updated = ''
+        string $updated = '',
+        bool $verified = true
     ): Member;
 }

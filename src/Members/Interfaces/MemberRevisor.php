@@ -25,7 +25,7 @@ use Unity\Members\ResponderCertification;
  *   createNew()  omitted parameter => RESET to the type default
  *   revise()     omitted parameter => KEEP the base member's value
  *
- * createNew() takes 27 parameters, 26 of them optional. Every caller that
+ * createNew() takes 28 parameters, 27 of them optional. Every caller that
  * wanted "change one field, keep the rest" had to restate every one, and a
  * repository that writes every field unconditionally turned any omission into
  * a deletion. That erased members' GDPR consent records on an unrelated REST
@@ -82,6 +82,7 @@ interface MemberRevisor
      * @param string|null             $gdprAcceptanceVersion      Policy version accepted
      * @param string|null             $gdprAcceptanceMethod       How acceptance was captured
      * @param string|null             $gdprAcceptanceStatement    The exact statement accepted
+     * @param bool|null               $verified                   Whether somebody has checked who they are
      */
     public function revise(
         Member $base,
@@ -108,6 +109,7 @@ interface MemberRevisor
         ?string $gdprAcceptedAt = null,
         ?string $gdprAcceptanceVersion = null,
         ?string $gdprAcceptanceMethod = null,
-        ?string $gdprAcceptanceStatement = null
+        ?string $gdprAcceptanceStatement = null,
+        ?bool $verified = null
     ): Member;
 }
