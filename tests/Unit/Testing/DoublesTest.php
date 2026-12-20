@@ -59,7 +59,7 @@ describe('MemberStub', function () {
             ->and($member->getAssignedPanellist())->toBe(0)
             ->and($member->isVerified())->toBeTrue()
             ->and($member->hasTransport())->toBeFalse()
-            ->and($member->getAvailability())->toBe([]);
+            ->and($member->getAvailability())->toBe([Availability::All]);
     });
 
     it('returns what it was named with', function () {

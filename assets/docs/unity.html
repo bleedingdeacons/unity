@@ -538,7 +538,7 @@
             <tr><td><code>getAssignedPanellist()</code></td><td><code>int</code></td><td>Member post ID of this member's own panellist, 0 if none</td></tr>
             <tr><td><code>isVerified()</code></td><td><code>bool</code></td><td>Whether somebody has checked who the member is. Needed for Link and Monitor. True unless marked otherwise</td></tr>
             <tr><td><code>hasTransport()</code></td><td><code>bool</code></td><td>Whether the member has their own transport</td></tr>
-            <tr><td><code>getAvailability()</code></td><td><code>Availability[]</code></td><td>When the member is available: any of Day, Evening and Weekends. Empty when nobody has recorded it</td></tr>
+            <tr><td><code>getAvailability()</code></td><td><code>Availability[]</code></td><td>When the member is available: any of Day, Evening and Weekends, or All when none of them is set. Never empty</td></tr>
             </tbody>
         </table>
 
