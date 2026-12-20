@@ -51,7 +51,7 @@ interface MemberFactory
      * @param bool   $twelfthStepper               Whether the member is available for 12th-step calls
      * @param bool   $telephoneResponder           Whether the member is available as a telephone responder
      * @param ResponderCertification $responderCertification Certification stage; None unless a telephone responder
-     * @param bool   $telephonePanellist           Whether the member is a panellist for other telephone responders; ignored unless a certified responder
+     * @param bool   $telephonePanellist           Whether the member is a panellist for other telephone responders
      * @param int    $assignedPanellist            Member post ID of this member's own panellist, 0 if none
      * @param string             $area           Geographic area covered for 12th-step calls
      * @param array<int, string> $accepts        Forms of contact accepted (checkbox-backed list of option values)

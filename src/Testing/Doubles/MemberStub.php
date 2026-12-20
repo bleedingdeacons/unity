@@ -13,7 +13,6 @@ use Unity\Members\Availability;
 use Unity\Members\Interfaces\Member;
 use Unity\Members\PreferredContact;
 use Unity\Members\ResponderCertification;
-use Unity\Members\TelephonePanellist;
 
 /**
  * An inert Member value object for tests.
@@ -175,13 +174,7 @@ class MemberStub implements Member
 
     public function isTelephonePanellist(): bool
     {
-        // Settled the way the real Member settles it, so that a test cannot
-        // pass on a panellist production would never produce.
-        return TelephonePanellist::resolve(
-            $this->telephonePanellist,
-            $this->telephoneResponder,
-            $this->responderCertification
-        );
+        return $this->telephonePanellist;
     }
 
     public function getAssignedPanellist(): int

@@ -91,9 +91,8 @@ interface Member extends KeyValueStoreInterface
     /**
      * Whether the member is a panellist for other telephone responders
      *
-     * True only for a telephone responder who is currently certified and is
-     * marked as a panellist; see {@see \Unity\Members\TelephonePanellist}. Losing
-     * either of the first two ends it.
+     * A role of its own: a panellist need not be a telephone responder, or
+     * certified.
      *
      * @return bool
      */

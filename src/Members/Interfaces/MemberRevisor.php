@@ -74,7 +74,7 @@ interface MemberRevisor
      * @param bool|null               $twelfthStepper             Available for 12th-step calls
      * @param bool|null               $telephoneResponder         Available as a telephone responder
      * @param ResponderCertification|null $responderCertification Certification stage
-     * @param bool|null               $telephonePanellist         Panellist for other telephone responders; ignored unless a certified responder
+     * @param bool|null               $telephonePanellist         Panellist for other telephone responders
      * @param int|null                $assignedPanellist          Member post ID of their own panellist, 0 for none
      * @param string|null             $area                       Geographic area covered
      * @param array<int, string>|null $accepts                    Forms of contact accepted
