@@ -10,6 +10,7 @@ if (!defined('ABSPATH')) {
 }
 
 use Unity\Core\Interfaces\KeyValueStoreInterface;
+use Unity\Members\Availability;
 use Unity\Members\PreferredContact;
 use Unity\Members\ResponderCertification;
 
@@ -174,6 +175,23 @@ interface Member extends KeyValueStoreInterface
      * @return bool
      */
     public function isVerified(): bool;
+
+    /**
+     * Whether the member has their own transport
+     *
+     * @return bool
+     */
+    public function hasTransport(): bool;
+
+    /**
+     * When the member is available for service
+     *
+     * Empty when nothing is ticked, which says only that nobody has recorded
+     * it, not that the member is never available.
+     *
+     * @return array<int, Availability>
+     */
+    public function getAvailability(): array;
 
     /**
      * Get the last updated timestamp

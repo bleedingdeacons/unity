@@ -9,6 +9,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+use Unity\Members\Availability;
 use Unity\Members\PreferredContact;
 use Unity\Members\ResponderCertification;
 
@@ -61,6 +62,8 @@ interface MemberFactory
      * @param string $gdprAcceptanceStatement      The exact statement the member accepted
      * @param string $updated                      Last updated datetime (Y-m-d H:i:s or '')
      * @param bool   $verified                     Whether somebody has checked who they are; see {@see Member::isVerified()}
+     * @param bool   $hasTransport                 Whether they have their own transport
+     * @param array<int, Availability> $availability When they are available
      * @return Member
      */
     public function createNew(
@@ -91,6 +94,8 @@ interface MemberFactory
         string $gdprAcceptanceMethod = '',
         string $gdprAcceptanceStatement = '',
         string $updated = '',
-        bool $verified = true
+        bool $verified = true,
+        bool $hasTransport = false,
+        array $availability = []
     ): Member;
 }

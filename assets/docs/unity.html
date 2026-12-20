@@ -537,6 +537,8 @@
             <tr><td><code>isTelephonePanellist()</code></td><td><code>bool</code></td><td>Whether the member is a panellist for other telephone responders. Only a certified telephone responder can</td></tr>
             <tr><td><code>getAssignedPanellist()</code></td><td><code>int</code></td><td>Member post ID of this member's own panellist, 0 if none</td></tr>
             <tr><td><code>isVerified()</code></td><td><code>bool</code></td><td>Whether somebody has checked who the member is. Needed for Link and Monitor. True unless marked otherwise</td></tr>
+            <tr><td><code>hasTransport()</code></td><td><code>bool</code></td><td>Whether the member has their own transport</td></tr>
+            <tr><td><code>getAvailability()</code></td><td><code>Availability[]</code></td><td>When the member is available: any of Day, Evening and Weekends. Empty when nobody has recorded it</td></tr>
             </tbody>
         </table>
 
