@@ -3,7 +3,7 @@
 /**
  * Plugin Name: Unity
  * Description: An intergroup management plugin.
- * Version: 2.506.0
+ * Version: 2.507.0
  * Requires at least: 6.1
  * Requires PHP: 8.5
  * GitHub Plugin URI: https://github.com/bleedingdeacons/unity
