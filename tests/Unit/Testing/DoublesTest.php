@@ -90,14 +90,11 @@ describe('MemberStub', function () {
             ->and($member->getAvailability())->toBe([Availability::Evening]);
     });
 
-    it('is a panellist only as a certified responder', function () {
-        $member = new MemberStub(
-            telephoneResponder: true,
-            responderCertification: ResponderCertification::Pending,
-            telephonePanellist: true,
-        );
+    it('is a panellist without being a responder', function () {
+        $member = new MemberStub(telephonePanellist: true);
 
-        expect($member->isTelephonePanellist())->toBeFalse();
+        expect($member->isTelephonePanellist())->toBeTrue()
+            ->and($member->isTelephoneResponder())->toBeFalse();
     });
 
     it('keeps extended values, sorted by key, and keeps their case', function () {
