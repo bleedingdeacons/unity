@@ -78,7 +78,8 @@ class MemberStub implements Member
         private string $gdprAcceptanceMethod = '',
         private string $gdprAcceptanceStatement = '',
         private string $updated = '',
-        array $extendedValues = []
+        array $extendedValues = [],
+        private bool $verified = true
     ) {
         $this->seedExtendedValues($extendedValues);
     }
@@ -218,6 +219,11 @@ class MemberStub implements Member
     public function getGdprAcceptanceStatement(): string
     {
         return $this->gdprAcceptanceStatement;
+    }
+
+    public function isVerified(): bool
+    {
+        return $this->verified;
     }
 
     public function getUpdated(): string

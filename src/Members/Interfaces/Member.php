@@ -164,6 +164,18 @@ interface Member extends KeyValueStoreInterface
     public function getGdprAcceptanceStatement(): string;
 
     /**
+     * Whether somebody has checked that this member is who they say they are
+     *
+     * Needed to use Link and Monitor. False for somebody who was added by an
+     * application form and whom nobody has checked yet. True unless the member
+     * has been marked otherwise, so a member from before the field existed is
+     * verified.
+     *
+     * @return bool
+     */
+    public function isVerified(): bool;
+
+    /**
      * Get the last updated timestamp
      *
      * @return string Last updated datetime string
