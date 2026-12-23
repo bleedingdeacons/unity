@@ -229,11 +229,33 @@ The following interfaces **must** be registered by the consuming site via `unity
 
 **Post types:** `PostTypes`, which names the WordPress post type each model is stored as. Newer than the rest, so check `$container->has(PostTypes::class)` before asking for it.
 
+**Finders:** `MemberFinder`, `GroupFinder`, `PositionFinder`, `MeetingFinder`, `IntergroupMeetingFinder`, `GroupAttendanceFinder` and `OfficerAttendanceFinder`. Also newer, so check with `has()` first.
+
 The core services (`Cache`, `Configuration`) are pre-registered by Unity.
 
 ---
 
 ## Usage Examples
+
+### Finding records
+
+A finder takes a query object. Its fields are Unity's own terms, so nothing outside the storage plugin has to know a WordPress argument, a meta key or a taxonomy.
+
+```php
+use Unity\Core\Page;
+use Unity\Members\Interfaces\MemberFinder;
+use Unity\Members\MemberQuery;
+
+$finder = unity()->get(MemberFinder::class);
+$query  = new MemberQuery(search: 'alex', homeGroupId: 12, page: new Page(1, 50));
+
+$members = $finder->find($query);
+$total   = $finder->count($query); // every page together
+```
+
+Code that only looks a member up should ask for `MemberLookup`. Every `MemberRepository` is one.
+
+In tests, use the `InMemory…Finder` doubles in `Unity\Testing\Doubles`. They apply every condition for real.
 
 ### Groups
 

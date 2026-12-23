@@ -150,8 +150,8 @@ interface CommitteeRepository extends ValueLookup
      * Returns IDs rather than Member objects deliberately: hydrating them here
      * would make the committee layer depend on the member layer, and the
      * classification has no business knowing what it classifies. Callers that
-     * want the models compose the two repositories —
-     * `$members->findAll(['post__in' => $committees->memberIdsIn('telephones')])`
+     * want the models hand them to a {@see \Unity\Members\Interfaces\MemberFinder} —
+     * `$members->find(new MemberQuery(ids: $committees->memberIdsIn('telephones')))`
      * — which is also one query rather than one per member.
      *
      * @param int|string $committee          A committee's term ID or slug

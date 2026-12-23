@@ -9,14 +9,15 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-use Unity\Core\Interfaces\ValueLookup;
-
 /**
  * Member Repository Interface
  *
- * @extends ValueLookup<Member>
+ * Reads and writes. Code that only looks members up should ask for a
+ * {@see MemberLookup}, and code that searches or pages for a
+ * {@see MemberFinder}. The arguments findAll() and count() take here are
+ * WordPress's own, and are on their way out.
  */
-interface MemberRepository extends ValueLookup
+interface MemberRepository extends MemberLookup
 {
     /**
      * Find a member by ID
