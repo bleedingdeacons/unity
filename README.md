@@ -181,7 +181,7 @@ unity/
 │   │   ├── UnityConfiguration.php
 │   │   ├── UnityServiceProvider.php
 │   │   ├── WordPressCache.php
-│   │   └── Interfaces/       # Cache, Configuration, Container
+│   │   └── Interfaces/       # Cache, Configuration, Container, PostTypes
 │   ├── Contacts/Interfaces/
 │   ├── Groups/Interfaces/
 │   ├── IntergroupMeetings/Interfaces/
@@ -226,6 +226,8 @@ The following interfaces **must** be registered by the consuming site via `unity
 **Change Trackers:** `GroupChangeTracker`, `MemberChangeTracker`, `PositionChangeTracker`
 
 **View Factories:** `GroupViewFactory`, `MeetingViewFactory`, `PositionViewFactory`
+
+**Post types:** `PostTypes`, which names the WordPress post type each model is stored as. Newer than the rest, so check `$container->has(PostTypes::class)` before asking for it.
 
 The core services (`Cache`, `Configuration`) are pre-registered by Unity.
 
