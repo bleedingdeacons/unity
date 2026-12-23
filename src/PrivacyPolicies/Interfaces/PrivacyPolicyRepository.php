@@ -44,7 +44,7 @@ interface PrivacyPolicyRepository
     public function findActive(): ?PrivacyPolicy;
 
     /**
-     * Find all privacy policies matching the given arguments
+     * Find all privacy policies matching the given arguments, newest first
      *
      * @param array<string, mixed> $args Query arguments (passed through to the underlying
      *                    storage; defaults to all published policies)

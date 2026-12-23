@@ -60,6 +60,9 @@ interface GroupRepository extends ValueLookup
     /**
      * Save a group
      *
+     * Writes the title, email and meetings, and nothing else the group
+     * carries. See {@see GroupContactWriter} for the contacts.
+     *
      * @param Group $group The group to save
      * @return bool Whether the save was successful
      */
@@ -68,16 +71,10 @@ interface GroupRepository extends ValueLookup
     /**
      * Update a group
      *
+     * Writes what save() writes.
+     *
      * @param Group $group The group to update
      * @return bool Whether the update was successful
      */
     public function update(Group $group): bool;
-
-    /**
-     * Delete a group
-     *
-     * @param int $id The ID of the group to delete
-     * @return bool Whether the deletion was successful
-     */
-    public function delete(int $id): bool;
 }

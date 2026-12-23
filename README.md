@@ -231,6 +231,8 @@ The following interfaces **must** be registered by the consuming site via `unity
 
 **Finders:** `MemberFinder`, `GroupFinder`, `PositionFinder`, `MeetingFinder`, `IntergroupMeetingFinder`, `GroupAttendanceFinder` and `OfficerAttendanceFinder`. Also newer, so check with `has()` first.
 
+**Writing a group's contacts:** `GroupContactWriter`, newer again. `GroupRepository::save()` writes only the title, email and meetings.
+
 The core services (`Cache`, `Configuration`) are pre-registered by Unity.
 
 ---
