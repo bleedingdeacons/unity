@@ -26,6 +26,7 @@ use Unity\Testing\Doubles\LocationStub;
 use Unity\Testing\Doubles\MeetingStub;
 use Unity\Testing\Doubles\MemberStub;
 use Unity\Testing\Doubles\PositionStub;
+use Unity\Testing\Doubles\PostTypesStub;
 
 /*
  * The doubles Unity ships for the rest of the suite.
@@ -413,3 +414,16 @@ dataset('in-memory repositories', [
         $byId,
     ))],
 ]);
+
+it('names the post types a site uses, unless a test names its own', function () {
+    $postTypes = new PostTypesStub(member: 'a-member');
+
+    expect([
+        $postTypes->member(),
+        $postTypes->position(),
+        $postTypes->meeting(),
+        $postTypes->group(),
+        $postTypes->intergroupMeeting(),
+        $postTypes->privacyPolicy(),
+    ])->toBe(['a-member', 'intergroup-position', 'tsml_meeting', 'tsml_group', 'intergroup-meeting', 'privacy-policy']);
+});

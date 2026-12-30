@@ -124,7 +124,7 @@ unity/
 │   │   ├── UnityConfiguration.php
 │   │   ├── UnityServiceProvider.php
 │   │   ├── WordPressCache.php
-│   │   └── Interfaces/       # Cache, Configuration, Container
+│   │   └── Interfaces/       # Cache, Configuration, Container, PostTypes
 │   ├── Contacts/Interfaces/
 │   ├── Groups/Interfaces/
 │   ├── IntergroupMeetings/Interfaces/
