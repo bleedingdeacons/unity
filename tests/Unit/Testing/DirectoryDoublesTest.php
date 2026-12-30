@@ -4,12 +4,15 @@ declare(strict_types=1);
 
 namespace Unity\Tests\Unit\Testing;
 
+use InvalidArgumentException;
 use LogicException;
+use Unity\Contacts\Interfaces\Contact;
 use Unity\Groups\Interfaces\Group;
 use Unity\Locations\Interfaces\Location;
 use Unity\Meetings\Interfaces\Meeting;
 use Unity\Positions\Interfaces\Position;
 use Unity\Testing\Doubles\GroupStub;
+use Unity\Testing\Doubles\InMemoryGroupContactWriter;
 use Unity\Testing\Doubles\InMemoryGroupRepository;
 use Unity\Testing\Doubles\InMemoryMeetingRepository;
 use Unity\Testing\Doubles\InMemoryPositionRepository;
@@ -132,19 +135,34 @@ describe('repositories', function () {
             ->and($repository->findById(99))->toBeNull();
     });
 
-    it('records writes and applies deletes in the group repository', function () {
+    it('records writes in the group repository', function () {
         $repository = new InMemoryGroupRepository([new GroupStub(id: 1)]);
         $added = new GroupStub(id: 2);
 
         expect($repository->save($added))->toBeTrue()
-            ->and($repository->update($added))->toBeTrue()
-            ->and($repository->delete(1))->toBeTrue();
+            ->and($repository->update($added))->toBeTrue();
 
         expect($repository->saved)->toBe([$added])
-            ->and($repository->updated)->toBe([$added])
-            ->and($repository->deleted)->toBe([1])
-            ->and($repository->findById(1))->toBeNull();
+            ->and($repository->updated)->toBe([$added]);
     });
+
+    it('keeps what the group contact writer was given', function () {
+        $contacts = [$this->createMock(Contact::class), $this->createMock(Contact::class)];
+        $writer = new InMemoryGroupContactWriter([1]);
+
+        expect($writer->saveEmail(1, 'group@example.org'))->toBeTrue()
+            ->and($writer->saveContacts(1, $contacts))->toBeTrue()
+            ->and($writer->saveEmail(2, 'other@example.org'))->toBeFalse()
+            ->and($writer->saveContacts(2, $contacts))->toBeFalse()
+            ->and($writer->emails)->toBe([1 => 'group@example.org'])
+            ->and($writer->contacts)->toBe([1 => $contacts])
+            // Any group will do when none were named.
+            ->and((new InMemoryGroupContactWriter())->saveContacts(9, []))->toBeTrue();
+    });
+
+    it('refuses more contacts than a group can have', function () {
+        (new InMemoryGroupContactWriter())->saveContacts(1, array_fill(0, 4, $this->createMock(Contact::class)));
+    })->throws(InvalidArgumentException::class);
 
     it('rejects writes in the group repository when asked to', function () {
         $repository = new InMemoryGroupRepository([], rejectWrites: true);
@@ -159,7 +177,7 @@ describe('repositories', function () {
             ->and($repository->save(new PositionStub(id: 2)))->toBeTrue()
             ->and($repository->saved)->toHaveCount(1);
 
-        expect(fn () => (new InMemoryPositionRepository([], rejectWrites: true))->delete(1))
+        expect(fn () => (new InMemoryPositionRepository([], rejectWrites: true))->save(new PositionStub(id: 1)))
             ->toThrow(LogicException::class);
     });
 

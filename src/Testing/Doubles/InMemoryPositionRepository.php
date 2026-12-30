@@ -39,13 +39,6 @@ final class InMemoryPositionRepository implements PositionRepository
     public array $updated = [];
 
     /**
-     * Ids passed to delete(), in order.
-     *
-     * @var array<int, int>
-     */
-    public array $deleted = [];
-
-    /**
      * @param array<int, Position> $positions
      * @param bool $rejectWrites Throw from every mutation instead of recording it.
      */
@@ -109,21 +102,6 @@ final class InMemoryPositionRepository implements PositionRepository
         }
 
         $this->updated[] = $position;
-
-        return true;
-    }
-
-    public function delete(int $id): bool
-    {
-        if ($this->rejectWrites) {
-            throw new LogicException('InMemoryPositionRepository::delete() called on a read-only double.');
-        }
-
-        $this->deleted[] = $id;
-        $this->positions = array_values(array_filter(
-            $this->positions,
-            static fn (Position $position): bool => $position->getId() !== $id
-        ));
 
         return true;
     }

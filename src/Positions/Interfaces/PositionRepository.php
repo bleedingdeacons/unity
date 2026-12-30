@@ -72,12 +72,4 @@ interface PositionRepository extends ValueLookup
      * @return bool Whether the update was successful
      */
     public function update(Position $position): bool;
-
-    /**
-     * Delete a position
-     *
-     * @param int $id The ID of the position to delete
-     * @return bool Whether the deletion was successful
-     */
-    public function delete(int $id): bool;
 }

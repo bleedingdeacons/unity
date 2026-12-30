@@ -14,6 +14,8 @@ use Unity\Core\Interfaces\ValueLookup;
 /**
  * Interface for Locations Repository
  *
+ * Read-only: locations belong to whatever keeps the meetings.
+ *
  * @extends ValueLookup<Location>
  */
 interface LocationRepository extends ValueLookup
@@ -64,28 +66,4 @@ interface LocationRepository extends ValueLookup
      * @return array<int, Location> Array of Location objects
      */
     public function findByRegion(string $region): array;
-
-    /**
-     * Save a location
-     *
-     * @param Location $location The location to save
-     * @return bool Whether the save was successful
-     */
-    public function save(Location $location): bool;
-
-    /**
-     * Update a location
-     *
-     * @param Location $location The location to update
-     * @return bool Whether the update was successful
-     */
-    public function update(Location $location): bool;
-
-    /**
-     * Delete a location
-     *
-     * @param int $id The ID of the location to delete
-     * @return bool Whether the deletion was successful
-     */
-    public function delete(int $id): bool;
 }

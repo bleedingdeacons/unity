@@ -42,13 +42,6 @@ final class InMemoryGroupRepository implements GroupRepository
     public array $updated = [];
 
     /**
-     * Ids passed to delete(), in order.
-     *
-     * @var array<int, int>
-     */
-    public array $deleted = [];
-
-    /**
      * @param array<int, Group> $groups
      * @param bool $rejectWrites Throw from every mutation instead of recording it.
      */
@@ -114,21 +107,6 @@ final class InMemoryGroupRepository implements GroupRepository
         }
 
         $this->updated[] = $group;
-
-        return true;
-    }
-
-    public function delete(int $id): bool
-    {
-        if ($this->rejectWrites) {
-            throw new LogicException('InMemoryGroupRepository::delete() called on a read-only double.');
-        }
-
-        $this->deleted[] = $id;
-        $this->groups = array_values(array_filter(
-            $this->groups,
-            static fn (Group $group): bool => $group->getId() !== $id
-        ));
 
         return true;
     }
